@@ -164,14 +164,11 @@
   .c-names i { font-weight: 400; font-size: .5em; color: var(--accent); line-height: 1; }
   .card.nikah .c-names { color: var(--red); }
   .c-lead { font-family: var(--display); font-style: italic; font-size: 20px; line-height: 1.35; color: var(--soft); margin: 18px auto 0; max-width: 27ch; text-wrap: balance; }
-  .families { margin: 24px auto 0; display: grid; gap: 6px; font-size: 14px; letter-spacing: .04em; color: var(--soft); }
-  .ev-note { font-family: var(--display); font-style: italic; font-size: 18px; line-height: 1.35; color: var(--soft); margin: 14px auto 0; max-width: 26ch; text-wrap: balance; }
+  .families { margin: 24px auto 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; font-size: 13px; line-height: 1.6; color: var(--soft); }  .ev-note { font-family: var(--display); font-style: italic; font-size: 18px; line-height: 1.35; color: var(--soft); margin: 14px auto 0; max-width: 26ch; text-wrap: balance; }
   .rule { width: 44px; height: 1px; background: var(--accent); margin: 28px auto; opacity: .8; }
   .ev-label { font-size: 12px; letter-spacing: .34em; text-transform: uppercase; color: var(--accent); margin: 0; }
   .ev-day { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; margin: 14px 0 0; color: var(--soft); }
-  .ev-date { font-family: var(--display); font-size: 36px; font-weight: 500; line-height: 1.15; margin: 4px 0 0; }
-  .ev-time { margin: 6px 0 0; font-size: 15px; letter-spacing: .06em; }
-  .ev-venue { margin: 22px 0 0; font-family: var(--display); font-size: 25px; font-weight: 500; line-height: 1.2; text-wrap: balance; }
+.ev-date { font-size: 15px; letter-spacing: .06em; margin: 6px 0 0; }.ev-venue { margin: 22px 0 0; font-family: var(--display); font-size: 25px; font-weight: 500; line-height: 1.2; text-wrap: balance; }
   .btn {
     display: block; padding: 14px 18px; border-radius: 999px;
     font: 500 12px/1.2 var(--body); letter-spacing: .16em; text-transform: uppercase;
@@ -289,9 +286,9 @@
     name2: 'Osman',
     welcome: 'Düğünümüzde sizi de aramızda görmek isteriz. Davetli olduğunuz günü seçerek davetiyenizi açabilirsiniz.',
     lead: 'Hayatımızın en güzel başlangıcında, mutluluğumuzu sizlerle paylaşmaktan onur duyarız.',
-    // Aile isimleri: her satır kartta ayrı bir satır olur.
-    families: ['Fatma ve Abdullah (Merhum) Uğur', 'Ayşe ve Ekrem (Merhum) Çakallı'],
-    // İki ayrı WhatsApp numarası. Numara girilmezse "Katılacağım" düğmeleri görünmez. Biçim: '905xxxxxxxxx'
+ 
+    // Aile isimleri: her çift bir sütun olur, ilk satır isimler, ikinci satır soyadı.
+    families: [['Fatma-Abdullah (Merhum)', 'Uğur'], ['Ayşe-Ekrem (Merhum)', 'Çakallı']],    // İki ayrı WhatsApp numarası. Numara girilmezse "Katılacağım" düğmeleri görünmez. Biçim: '905xxxxxxxxx'
     // Sema'nın çevresine giden link: adres?l=sema   Osman'ın çevresine giden link: adres?l=osman
     whatsapp: { sema: '905358556742', osman: '905065405934' },
     rsvpBy: '21 Ocak',
@@ -368,7 +365,7 @@
         '<p class="c-eyebrow item" style="--i:1">Düğünümüze davetlisiniz</p>' +
         '<h1 class="c-names item" style="--i:2"><span>' + esc(CONFIG.name1) + '</span><i>&amp;</i><span>' + esc(CONFIG.name2) + '</span></h1>' +
         '<p class="c-lead item" style="--i:3">' + esc(CONFIG.lead) + '</p>' +
-        '<div class="families item" style="--i:4">' + CONFIG.families.map(function (f) { return '<span>' + esc(f) + '</span>'; }).join('') + '</div>' +
+        '<div class="families item" style="--i:4">' +CONFIG.families.map(function (f) { return '<span>' + esc(f[0]) + '<br>' + esc(f[1]) + '</span>'; }).join('') + '</div>' +
         '<div class="rule item" style="--i:4"></div>' +
         '<div class="item" style="--i:5"><p class="ev-label">' + esc(e.label) + '</p>' +
         '<p class="ev-day">' + fmtDate(e.date, { weekday: 'long' }) + '</p>' +
